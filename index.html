@@ -35,7 +35,7 @@
     border-bottom: 3px solid #0b3d6b;
     padding-bottom: 10px;
     margin-top: 0;
-    padding-right: 260px;
+    padding-right: 300px;
   }
   h2 {
     font-size: 1.35rem;
@@ -83,6 +83,7 @@
     font-size: 0.88rem;
     line-height: 1.5;
   }
+  /* Estilo unificado para os links que funcionam como botão */
   .btn-download {
     display: inline-block;
     padding: 14px 28px;
@@ -98,6 +99,7 @@
     transition: background .2s, transform .1s;
     text-transform: uppercase;
     letter-spacing: 0.4px;
+    text-align: center;
   }
   .btn-download:hover { background: #0b3d6b; }
   .btn-download:active { transform: scale(.98); }
@@ -115,19 +117,20 @@
   }
   @media (max-width: 700px) {
     .container { padding: 24px 18px; }
-    h1 { font-size: 1.45rem; padding-right: 0; margin-top: 50px; }
+    h1 { font-size: 1.45rem; padding-right: 0; margin-top: 60px; }
     h2 { font-size: 1.15rem; }
-    .btn-topo { top: 14px; right: 14px; }
-    .btn-download { font-size: 0.85rem; padding: 10px 16px; }
+    .btn-topo { top: 14px; right: 14px; left: 14px; }
+    .btn-topo .btn-download { width: 100%; font-size: 0.8rem; padding: 10px 12px; }
+    .btn-download { font-size: 0.85rem; padding: 12px 18px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- Botão superior direito -->
+  <!-- Botão superior direito (link para o PDF) -->
   <div class="btn-topo">
-    <button class="btn-download" onclick="baixarDocumentacao()">BAIXE AQUI A DOCUMENTAÇÃO COMPLETA</button>
+    <a class="btn-download" href="documentacao-hyperv.pdf" download>BAIXE AQUI A DOCUMENTAÇÃO COMPLETA</a>
   </div>
 
   <h1>Documentação Técnica<br><small style="font-size:1rem;font-weight:400;color:#4b5563;">Projeto de Recuperação de Desastres com Hyper-V Replica</small></h1>
@@ -259,261 +262,14 @@ if (-not (Test-Connection -ComputerName $ipVM1 -Count 1 -Quiet)) {
   <p>Também foi possível explorar recursos do Active Directory, autenticação Kerberos, virtualização aninhada, configuração de firewall e automação com PowerShell. Apesar de a automação do Failover não ter atingido o funcionamento totalmente autônomo esperado, o processo manual foi validado, demonstrando o funcionamento da solução de Recuperação de Desastres.</p>
   <p>Dessa forma, o projeto atingiu seu objetivo de demonstrar os fundamentos técnicos de replicação e recuperação de máquinas virtuais, além de evidenciar a importância de adaptar soluções de infraestrutura às condições e limitações do ambiente disponível.</p>
 
-  <!-- Botão inferior -->
+  <!-- Botão inferior (link para o PDF) -->
   <div class="btn-bottom">
-    <button class="btn-download" onclick="baixarDocumentacao()">BAIXE AQUI A DOCUMENTAÇÃO COMPLETA</button>
+    <a class="btn-download" href="documentacao-hyperv.pdf" download>BAIXE AQUI A DOCUMENTAÇÃO COMPLETA</a>
   </div>
 
   <div class="footer">
     Documentação Técnica – Projeto de Recuperação de Desastres com Hyper-V Replica
   </div>
 </div>
-
-<script>
-function baixarDocumentacao() {
-  // Conteúdo completo da documentação (versão integral)
-  const documentacaoCompleta = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Documentação Técnica Completa - Hyper-V Replica</title>
-<style>
-  body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:#eef1f5; color:#1f2a37; margin:0; padding:20px; line-height:1.65; }
-  .container { max-width:900px; margin:0 auto; background:#fff; padding:40px 48px; box-shadow:0 4px 18px rgba(0,0,0,.08); border-radius:10px; }
-  h1 { font-size:1.9rem; color:#0b3d6b; border-bottom:3px solid #0b3d6b; padding-bottom:10px; margin-top:0; }
-  h2 { font-size:1.35rem; color:#0b3d6b; margin-top:34px; border-left:5px solid #1e6fb8; padding-left:12px; }
-  h3 { font-size:1.1rem; color:#1e6fb8; margin-top:22px; }
-  p, li { font-size:0.98rem; }
-  ul { padding-left:22px; }
-  .destaque { background:#f4f8fd; border-left:4px solid #1e6fb8; padding:14px 18px; border-radius:4px; margin:18px 0; }
-  .aviso { background:#fff8e6; border-left:4px solid #d4a017; padding:14px 18px; border-radius:4px; margin:18px 0; }
-  code { background:#1f2a37; color:#e6edf3; padding:2px 6px; border-radius:4px; font-size:0.9rem; font-family:'Consolas','Courier New',monospace; }
-  pre { background:#0d1b2a; color:#e6edf3; padding:16px 18px; border-radius:8px; overflow-x:auto; font-family:'Consolas','Courier New',monospace; font-size:0.88rem; line-height:1.5; }
-  .footer { text-align:center; color:#6b7280; font-size:.85rem; margin-top:40px; border-top:1px solid #e5e7eb; padding-top:18px; }
-  @media (max-width:640px){ .container{padding:24px 18px;} h1{font-size:1.45rem;} h2{font-size:1.15rem;} }
-</style>
-</head>
-<body>
-<div class="container">
-
-  <h1>DOCUMENTAÇÃO TÉCNICA<br><small style="font-size:1rem;font-weight:400;color:#4b5563;">Projeto de Recuperação de Desastres com Hyper-V Replica</small></h1>
-
-  <div class="destaque">
-    <strong>Tecnologia:</strong> Microsoft Hyper-V Replica<br>
-    <strong>Sistema operacional:</strong> Windows Server 2019<br>
-    <strong>Plataforma de virtualização:</strong> VMware<br>
-    <strong>Domínio:</strong> lab.local
-  </div>
-
-  <h2>NOTA DE TRANSPARÊNCIA</h2>
-  <p>Este projeto foi desenvolvido com o auxílio de Inteligência Artificial (IA). A ferramenta foi utilizada como suporte durante o troubleshooting (resolução de problemas), incluindo dificuldades relacionadas à virtualização aninhada, configuração de rede NAT e desenvolvimento de scripts PowerShell.</p>
-  <p>A IA também auxiliou na estruturação lógica da automação e na revisão de boas práticas recomendadas pela Microsoft para ambientes de recuperação de desastres.</p>
-
-  <h2>1. OBJETIVO</h2>
-  <p>O objetivo inicial do projeto era atender aos requisitos de uma disciplina, avaliada pelo professor, que exigia a implementação de um ambiente de Failover e Alta Disponibilidade.</p>
-  <p>Originalmente, o escopo previa a utilização de duas máquinas físicas (notebooks), executando VMware para hospedar um Cluster de Failover do Hyper-V.</p>
-  <p>Entretanto, devido às limitações de hardware e às dificuldades encontradas na implementação de armazenamento compartilhado, foi necessário adaptar a arquitetura inicialmente planejada.</p>
-
-  <h2>2. RESUMO DA SOLUÇÃO</h2>
-  <p>Devido às limitações de hardware e às dificuldades da virtualização aninhada, especialmente relacionadas à ausência de armazenamento compartilhado SAN/iSCSI, a solução foi adaptada para utilizar o Hyper-V Replica, recurso oficial da Microsoft voltado à Recuperação de Desastres (Disaster Recovery).</p>
-  <p>O ambiente final consiste em duas máquinas virtuais executando Windows Server 2019 dentro de um único notebook, utilizando VMware como plataforma de virtualização.</p>
-
-  <h3>2.1. Arquitetura do ambiente</h3>
-  <p><strong>VM 1 – DC-SERVIDOR</strong></p>
-  <ul>
-    <li>Servidor primário.</li>
-    <li>Controlador de Domínio.</li>
-    <li>Responsável pelo domínio lab.local.</li>
-    <li>Endereço IP: 192.168.1.10.</li>
-  </ul>
-  <p><strong>VM 2 – SRV-REPLICA</strong></p>
-  <ul>
-    <li>Servidor secundário.</li>
-    <li>Integrante do domínio lab.local.</li>
-    <li>Responsável por receber e armazenar as réplicas das máquinas virtuais.</li>
-    <li>Endereço IP: 192.168.1.11.</li>
-  </ul>
-  <p>Além da replicação, foi desenvolvido um script de automação utilizando PowerShell, com o objetivo de simular parte do comportamento de recuperação automática de um Cluster de Failover.</p>
-  <p>Também foi estruturada uma apresentação técnica para explicar as decisões arquiteturais e justificar as limitações encontradas durante o desenvolvimento.</p>
-
-  <h2>3. PASSO A PASSO EXECUTADO</h2>
-
-  <h3>3.1. Preparação do ambiente físico – Windows Host</h3>
-  <p>Inicialmente, foi necessário preparar o sistema operacional principal para permitir a execução de virtualização aninhada. Foram realizadas as seguintes configurações:</p>
-  <ul>
-    <li>Desativação das funções nativas do Windows que poderiam interferir na virtualização pelo VMware: Hyper-V; Plataforma de Máquina Virtual; Plataforma do Hipervisor do Windows; Subsistema Windows para Linux (WSL).</li>
-    <li>Desativação do recurso Isolamento do Núcleo, incluindo Integridade de Memória e VBS.</li>
-    <li>Ajuste da inicialização do hipervisor por meio do Prompt de Comando, utilizando: <code>bcdedit /set hypervisorlaunchtype off</code></li>
-    <li>Habilitação da tecnologia de virtualização Intel VT-x ou AMD-V na BIOS.</li>
-  </ul>
-
-  <h3>3.2. Configuração da virtualização aninhada – VMware</h3>
-  <p>Após preparar o sistema operacional principal, foram criadas duas máquinas virtuais com Windows Server 2019.</p>
-  <p>Nas configurações de processador de cada máquina virtual, foi habilitada a opção: "Virtualizar Intel VT-x/EPT ou AMD-V/RVI".</p>
-  <p>Também foi configurada a rede em modo NAT, permitindo a comunicação entre as duas máquinas virtuais e o acesso à internet.</p>
-
-  <h3>3.3. Configuração do domínio – Active Directory</h3>
-  <p>Na primeira máquina virtual (DC-SERVIDOR), foram realizadas as seguintes configurações:</p>
-  <ul>
-    <li>Configuração de IP fixo: 192.168.1.10.</li>
-    <li>Configuração do DNS apontando para 127.0.0.1.</li>
-    <li>Instalação da função AD DS (Active Directory Domain Services).</li>
-    <li>Promoção do servidor a Controlador de Domínio.</li>
-    <li>Criação de uma nova floresta com o domínio lab.local.</li>
-  </ul>
-  <p>Na segunda máquina virtual (SRV-REPLICA), foram realizadas as seguintes configurações:</p>
-  <ul>
-    <li>Configuração de IP fixo: 192.168.1.11.</li>
-    <li>Configuração do DNS apontando para 192.168.1.10.</li>
-    <li>Ingresso da máquina virtual no domínio lab.local.</li>
-  </ul>
-  <p>Essa estrutura permitiu estabelecer uma comunicação baseada em domínio entre os dois servidores.</p>
-
-  <h3>3.4. Configuração do Hyper-V e Hyper-V Replica</h3>
-  <p>Após a configuração do domínio, foi instalada a função Hyper-V nas duas máquinas virtuais.</p>
-  <p>Durante a instalação, não foram configurados comutadores virtuais externos pelo assistente.</p>
-  <p>Na VM 1 (DC-SERVIDOR), foi criada uma máquina virtual de teste com o nome VM-Teste, inicialmente desligada e sem sistema operacional.</p>
-  <p>Na VM 2 (SRV-REPLICA), foram realizadas as seguintes configurações:</p>
-  <ul>
-    <li>Habilitação do servidor como servidor de réplica.</li>
-    <li>Configuração da autenticação Kerberos (HTTP).</li>
-    <li>Definição do diretório de armazenamento das réplicas como C:\\Replica.</li>
-  </ul>
-  <p>Em seguida, foram habilitadas as regras de firewall: Hyper-V Replica HTTP Listener (TCP-In).</p>
-  <p>As regras foram habilitadas em ambos os servidores para permitir a comunicação necessária à replicação.</p>
-  <p>Por fim, a replicação foi ativada na VM 1, apontando para a VM 2 como servidor de destino.</p>
-
-  <h3>3.5. Tentativas de automação e validação</h3>
-  <p>Foi desenvolvido um script PowerShell com o objetivo de verificar a disponibilidade do servidor primário e iniciar o processo de recuperação na máquina secundária em caso de falha.</p>
-  <p>O script foi configurado no Agendador de Tarefas do Windows (Task Scheduler).</p>
-  <p>Também foram realizados testes de desligamento abrupto (Power Off) da VM 1 para simular uma indisponibilidade do servidor primário.</p>
-  <p>Durante os testes, foi executado o procedimento de Failover Não Planejado (Unplanned Failover) manualmente na VM 2, validando a possibilidade de recuperação do serviço.</p>
-
-  <h2>4. DECISÕES TOMADAS E JUSTIFICATIVAS</h2>
-
-  <h3>4.1. Hyper-V Replica em vez de Cluster de Failover</h3>
-  <p>A implementação de um Cluster de Failover exige uma infraestrutura adequada, incluindo armazenamento compartilhado, como SAN ou iSCSI, para utilização de recursos como Cluster Shared Volume (CSV).</p>
-  <p>O ambiente de virtualização aninhada no VMware apresentou limitações para simular esse tipo de armazenamento de maneira estável.</p>
-  <p>Por esse motivo, foi escolhido o Hyper-V Replica, que permite replicar máquinas virtuais entre servidores sem exigir armazenamento compartilhado.</p>
-
-  <h3>4.2. Autenticação Kerberos (HTTP) em vez de certificados (HTTPS)</h3>
-  <p>Como os dois servidores foram integrados ao domínio lab.local, optou-se pela autenticação Kerberos utilizando HTTP.</p>
-  <p>Essa abordagem permite aproveitar a autenticação integrada ao Active Directory, reduzindo a complexidade de configuração.</p>
-  <p>A alternativa HTTPS exigiria a geração, exportação, instalação e gerenciamento de certificados digitais.</p>
-
-  <h3>4.3. Criação do domínio lab.local</h3>
-  <p>A criação do domínio foi uma decisão técnica para simplificar a configuração do Hyper-V Replica e aproximar o laboratório de uma arquitetura utilizada em ambientes corporativos.</p>
-  <p>O Active Directory também possibilitou utilizar a autenticação Kerberos entre os servidores.</p>
-
-  <h3>4.4. Utilização do PowerShell e Task Scheduler</h3>
-  <p>Foi desenvolvido um script PowerShell para tentar reproduzir parcialmente o comportamento de recuperação automática de um Cluster de Failover.</p>
-  <p>Entretanto, durante os testes, foram identificadas instabilidades relacionadas ao Firewall do Windows e às regras de comunicação da rede NAT do VMware.</p>
-  <p>Essas dificuldades impediram a validação final da inicialização completamente automática da máquina virtual replicada.</p>
-
-  <h3>4.5. Priorização da apresentação técnica</h3>
-  <p>Após alinhamento com o colega de equipe, Gleisson, decidiu-se não concentrar mais tempo na tentativa de tornar o script totalmente autônomo.</p>
-  <p>O foco passou a ser a apresentação dos conceitos de Alta Disponibilidade e Recuperação de Desastres, destacando as diferenças entre Cluster de Failover e Hyper-V Replica.</p>
-  <p>Também foi priorizada a demonstração prática do Failover Manual, que apresentou funcionamento durante os testes.</p>
-
-  <h2>5. ENTREGÁVEIS E RESULTADOS FINAIS</h2>
-
-  <h3>5.1. Ambiente funcional</h3>
-  <p>Foi implementado um ambiente com as seguintes características:</p>
-  <ul>
-    <li>Domínio lab.local operacional.</li>
-    <li>Duas máquinas virtuais com Windows Server 2019.</li>
-    <li>Hyper-V instalado nas duas máquinas.</li>
-    <li>Virtualização aninhada executada pelo VMware.</li>
-    <li>Comunicação entre os servidores configurada por meio de rede NAT.</li>
-  </ul>
-
-  <h3>5.2. Replicação ativa</h3>
-  <p>A máquina virtual VM-Teste foi configurada para replicação entre os servidores.</p>
-  <p>A VM 2 (SRV-REPLICA) passou a receber e armazenar as cópias da máquina virtual, permitindo a execução do procedimento de recuperação em caso de indisponibilidade do servidor primário.</p>
-
-  <h3>5.3. Script de automação PowerShell</h3>
-  <p>Foi desenvolvido o arquivo: C:\\auto-failover.ps1</p>
-  <p>Código utilizado:</p>
-<pre>
-$ipVM1 = "192.168.1.10"
-$vmName = "VM-Teste"
-
-# Testa se a VM 1 está online
-if (-not (Test-Connection -ComputerName $ipVM1 -Count 1 -Quiet)) {
-    $vm = Get-VM -Name $vmName -ErrorAction SilentlyContinue
-
-    # Se a VM 1 caiu e a réplica está desligada,
-    # tenta assumir o controle
-    if ($vm -and $vm.State -eq "Off") {
-        Start-VMFailover -VMName $vmName -Confirm:$false
-        Start-Sleep -Seconds 5
-        Start-VM -Name $vmName
-    }
-}
-</pre>
-  <p>O objetivo do script é verificar a conectividade com o servidor primário. Caso não haja resposta, ele verifica o estado da máquina virtual e tenta executar o processo de Failover e iniciar a VM no servidor secundário.</p>
-  <p><strong>Observação técnica:</strong> O script representa uma tentativa de automação desenvolvida no laboratório. Sua execução não foi validada de forma totalmente autônoma em todos os cenários. Além disso, uma implementação de produção exigiria mecanismos adicionais de monitoramento, controle de estado, prevenção de split-brain e validação do processo de Failover.</p>
-
-  <h3>5.4. Roteiro de apresentação</h3>
-  <p>Também foi elaborado um roteiro técnico para apresentação ao professor, abordando:</p>
-  <ul>
-    <li>Conceito de Alta Disponibilidade.</li>
-    <li>Conceito de Recuperação de Desastres.</li>
-    <li>Diferenças entre Cluster de Failover e Hyper-V Replica.</li>
-    <li>Justificativa para a arquitetura escolhida.</li>
-    <li>Limitações de hardware do laboratório.</li>
-    <li>Demonstração prática da replicação e do Failover Manual.</li>
-  </ul>
-
-  <h2>6. PREMISSAS, LIMITAÇÕES E PRÓXIMOS PASSOS</h2>
-
-  <h3>6.1. Limitações de hardware</h3>
-  <p>O notebook utilizado no projeto não dispõe de recursos físicos suficientes de CPU e memória RAM para executar adequadamente uma infraestrutura completa de Cluster de Failover com armazenamento compartilhado real.</p>
-  <p>Essa limitação foi determinante para a mudança da arquitetura inicial.</p>
-
-  <h3>6.2. Limitações da automação</h3>
-  <p>O script PowerShell configurado no Task Scheduler apresentou instabilidades durante os testes.</p>
-  <p>Em alguns cenários, mesmo após a indisponibilidade do servidor primário, a máquina virtual replicada não iniciou automaticamente.</p>
-  <p>As possíveis causas identificadas estavam relacionadas às configurações de firewall, conectividade de rede e comunicação entre as máquinas virtuais no ambiente NAT do VMware.</p>
-  <p>Por esse motivo, a recuperação automática não foi considerada validada.</p>
-
-  <h3>6.3. Próximos passos</h3>
-  <p>Como possibilidades de evolução do projeto, destacam-se:</p>
-  <ul>
-    <li>Utilizar hardware com maior capacidade de processamento e memória.</li>
-    <li>Implementar uma infraestrutura com armazenamento compartilhado SAN/iSCSI.</li>
-    <li>Desenvolver um ambiente dedicado para Cluster de Failover.</li>
-    <li>Aprimorar o script PowerShell com mecanismos mais robustos de monitoramento.</li>
-    <li>Implementar testes adicionais de recuperação e validação da consistência das réplicas.</li>
-    <li>Avaliar a utilização de certificados HTTPS em ambientes fora de domínio.</li>
-  </ul>
-
-  <h2>7. CONSIDERAÇÕES FINAIS</h2>
-  <p>O projeto permitiu compreender, na prática, os conceitos de Alta Disponibilidade e Recuperação de Desastres utilizando tecnologias Microsoft.</p>
-  <p>Embora a proposta inicial previsse a implementação de um Cluster de Failover, as limitações de hardware e virtualização exigiram uma adaptação da arquitetura.</p>
-  <p>A utilização do Hyper-V Replica possibilitou implementar um ambiente funcional de replicação entre dois servidores Windows Server 2019, sem a necessidade de armazenamento compartilhado.</p>
-  <p>Também foi possível explorar recursos do Active Directory, autenticação Kerberos, virtualização aninhada, configuração de firewall e automação com PowerShell.</p>
-  <p>Apesar de a automação do Failover não ter atingido o funcionamento totalmente autônomo esperado, o processo manual foi validado, permitindo demonstrar o funcionamento da solução de Recuperação de Desastres.</p>
-  <p>Dessa forma, o projeto atingiu seu objetivo de demonstrar os fundamentos técnicos de replicação e recuperação de máquinas virtuais, além de evidenciar a importância de adaptar soluções de infraestrutura às condições e limitações do ambiente disponível.</p>
-
-  <div class="footer">
-    Documentação Técnica Completa – Projeto de Recuperação de Desastres com Hyper-V Replica
-  </div>
-</div>
-</body>
-</html>`;
-
-  const blob = new Blob([documentacaoCompleta], { type: 'text/html;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Documentacao_Hyper-V_Replica_Completa.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-</script>
 </body>
 </html>
